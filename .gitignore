@@ -1,0 +1,12 @@
+# Virtual environment
+.venv/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# OS files
+.DS_Store
+
+# Old copy of the figure (the current one is in figures/)
+/method_figure.png

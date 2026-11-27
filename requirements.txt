@@ -1,0 +1,4 @@
+# Python packages for the paper's figure scripts
+# Install with: pip install -r requirements.txt
+matplotlib>=3.8
+pandas>=2.0
