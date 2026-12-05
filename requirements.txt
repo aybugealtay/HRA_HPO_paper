@@ -1,4 +1,6 @@
-# Python packages for the paper's figure scripts
+# Python packages for the paper scripts and notebook
 # Install with: pip install -r requirements.txt
 matplotlib>=3.8
 pandas>=2.0
+playwright>=1.40   # PNG/PDF export of the FTU figure; then run: playwright install chromium
+ipykernel>=6.0     # run the notebook in VS Code / Jupyter
