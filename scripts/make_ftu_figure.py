@@ -64,8 +64,10 @@ STYLES = {
 }
 
 # ---- layout (px) ------------------------------------------------------------
-FTU_X, FTU_Y, FTU_SCALE = 330, 18, 1.0
-BOX_W = 280
+TEXT_SCALE = 1.5     # text size in the boxes and key; 1.0 = original draft
+BOX_W = 330          # box width; term names wrap to fit it
+FTU_Y, FTU_SCALE = 18, 1.0
+FTU_X = 20 + BOX_W + 30
 
 
 def configure(style):
@@ -73,7 +75,10 @@ def configure(style):
     STYLE = STYLES[style]
     CROP = STYLE["crop"]
     CL, CL_FILL = STYLE["cl"], STYLE["cl_fill"]
-    W = int(FTU_X + CROP[2] * FTU_SCALE + 30 + BOX_W + 20)
+    # in the original style the right box may sit over the empty space
+    # right of the islet (above the logo)
+    right_gap = 30 if style == "grey" else -35
+    W = int(FTU_X + CROP[2] * FTU_SCALE + right_gap + BOX_W + 20)
     H = int(FTU_Y + CROP[3] * FTU_SCALE + (32 if style == "grey" else 8))
     LEFT_BOX_X, RIGHT_BOX_X = 20, W - 20 - BOX_W
 
@@ -143,26 +148,30 @@ def wrap(text, n):
 
 def box(x, y, label, curie, color, fill, terms):
     """Callout box; returns (svg, height)."""
-    pad, lh = 14, 17
-    out, cy = [], y + pad + 13
-    out.append(f'<text x="{x+pad}" y="{cy}" font-weight="bold" font-size="15" '
+    S = TEXT_SCALE
+    f_title, f_id, f_term, f_hid = 15 * S, 11.5 * S, 13 * S, 11 * S
+    pad, lh, sq = 14 * S ** 0.5, 1.25 * f_term, 8 * S
+    indent = sq + 7 * S
+    chars = int((BOX_W - 2 * pad - indent) / (0.58 * f_term))  # wrap width
+    out, cy = [], y + pad + f_title
+    out.append(f'<text x="{x+pad}" y="{cy}" font-weight="bold" font-size="{f_title:.1f}" '
                f'fill="{color}">{escape(label)}</text>')
-    cy += 17
-    out.append(f'<text x="{x+pad}" y="{cy}" font-size="11.5" fill="{MUTED}">'
+    cy += 1.15 * f_id
+    out.append(f'<text x="{x+pad}" y="{cy}" font-size="{f_id:.1f}" fill="{MUTED}">'
                f'{curie}</text>')
-    cy += 12
+    cy += 0.8 * f_id
     for hid, hlab, prop in terms:
-        cy += 10
-        lines = wrap(hlab, 31)
-        out.append(f'<rect x="{x+pad}" y="{cy+lh-15}" width="8" height="8" rx="1.5" '
+        cy += 0.75 * f_term
+        out.append(f'<rect x="{x+pad}" y="{cy+lh-0.95*f_term:.1f}" width="{sq:.1f}" '
+                   f'height="{sq:.1f}" rx="{1.5*S:.1f}" '
                    f'fill="{PROPAGATED if prop else DIRECT}"/>')
-        for i, ln in enumerate(lines):
+        for ln in wrap(hlab, chars):
             cy += lh
-            out.append(f'<text x="{x+pad+15}" y="{cy}" font-size="13" fill="{TEXT}">'
-                       f'{escape(ln)}</text>')
-        cy += 14
-        out.append(f'<text x="{x+pad+15}" y="{cy}" font-size="11" fill="{MUTED}">'
-                   f'{hid}</text>')
+            out.append(f'<text x="{x+pad+indent}" y="{cy:.1f}" font-size="{f_term:.1f}" '
+                       f'fill="{TEXT}">{escape(ln)}</text>')
+        cy += 1.2 * f_hid
+        out.append(f'<text x="{x+pad+indent}" y="{cy:.1f}" font-size="{f_hid:.1f}" '
+                   f'fill="{MUTED}">{hid}</text>')
     h = cy - y + pad
     rect = (f'<rect x="{x}" y="{y}" width="{BOX_W}" height="{h}" rx="6" '
             f'fill="{fill}"/>')
@@ -175,13 +184,16 @@ def build(ftu_svg, uberon_df, cl_df):
 
     u_box, u_h = box(LEFT_BOX_X, 0, UBERON_LABEL, UBERON_ID, UBERON, UBERON_FILL, u_terms)
     c_box, c_h = box(RIGHT_BOX_X, 0, CL_LABEL, CL_ID, CL, CL_FILL, c_terms)
-    u_y, c_y = 40, 95
+    # centre each box on its leader line, kept inside the figure
+    ox, oy = to_fig(144.5, 262)                       # left edge of islet border
+    bx, by = to_fig(*centroid(dict(cells)[CL_ANCHOR]))
+    key_h = 30 * TEXT_SCALE
+    place = lambda h, y0: max(10, min(y0 - h / 2, H - key_h - h))
+    u_y, c_y = place(u_h, oy), place(c_h, by)
     u_box = f'<g transform="translate(0,{u_y})">{u_box}</g>'
     c_box = f'<g transform="translate(0,{c_y})">{c_box}</g>'
 
     # leader lines: box edge -> structure
-    ox, oy = to_fig(144.5, 262)                       # left edge of islet border
-    bx, by = to_fig(*centroid(dict(cells)[CL_ANCHOR]))
     lines = [
         f'<line x1="{LEFT_BOX_X+BOX_W}" y1="{oy}" x2="{ox-2}" y2="{oy}" '
         f'stroke="{UBERON}" stroke-width="1.4"/>',
@@ -190,13 +202,15 @@ def build(ftu_svg, uberon_df, cl_df):
         f'<circle cx="{bx}" cy="{by}" r="3.2" fill="{CL}" stroke="#fff" stroke-width="1"/>',
     ]
 
-    key_y = H - 16
+    S = TEXT_SCALE
+    key_y = H - 12 * S
     kx = FTU_X + 40 if STYLE["suffix"] == "" else LEFT_BOX_X
-    key = (f'<g font-size="11.5" fill="{MUTED}">'
-           f'<rect x="{kx}" y="{key_y-8}" width="8" height="8" rx="1.5" fill="{DIRECT}"/>'
-           f'<text x="{kx+14}" y="{key_y}">direct link</text>'
-           f'<rect x="{kx+110}" y="{key_y-8}" width="8" height="8" rx="1.5" fill="{PROPAGATED}"/>'
-           f'<text x="{kx+124}" y="{key_y}">propagated link</text></g>')
+    sq, k2 = 8 * S, kx + 95 * S
+    key = (f'<g font-size="{11.5*S:.1f}" fill="{MUTED}">'
+           f'<rect x="{kx}" y="{key_y-sq}" width="{sq}" height="{sq}" rx="1.5" fill="{DIRECT}"/>'
+           f'<text x="{kx+sq+6}" y="{key_y}">direct link</text>'
+           f'<rect x="{k2}" y="{key_y-sq}" width="{sq}" height="{sq}" rx="1.5" fill="{PROPAGATED}"/>'
+           f'<text x="{k2+sq+6}" y="{key_y}">propagated link</text></g>')
 
     cw, ch = CROP[2] * FTU_SCALE, CROP[3] * FTU_SCALE
     return f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"

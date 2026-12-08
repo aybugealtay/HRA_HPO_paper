@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-     width="1142" height="478" viewBox="0 0 1142 478" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+     width="1177" height="478" viewBox="0 0 1177 478" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
 <defs>
   <filter id="grey"><feColorMatrix type="saturate" values="0"/></filter>
   <style>#Labels>*{display:none}#Labels>#text4994,#Labels>#line4996,#Labels>#line5122,#Labels>#line5124{display:inline}#Crosswalk{display:none}</style>
 </defs>
-<rect width="1142" height="478" fill="#fff"/>
-<svg x="330" y="18" width="482.0" height="452.0" viewBox="128 52 482 452">
+<rect width="1177" height="478" fill="#fff"/>
+<svg x="380" y="18" width="482.0" height="452.0" viewBox="128 52 482 452">
 
   
   <defs>
@@ -4065,36 +4065,37 @@
 </g>
 <path d="M152.12,296.16c6.92,18.2,16.87,34.47,24.99,45.55,8.12,11.08,17.54,26.16,27.96,37.5,10.42,11.33,16.57,22.75,36.61,31.31,14.87,6.35,12.43,13.9,41.14,10.67,18.71-2.11,26.06,4.28,51.06,2.26,13.42-1.08,39.2-7.29,52.82-13.11,13.62-5.81,31.65-15.22,40.05-20.44,8.39-5.22,25.76-17.4,35.7-24.77,18-13.34,17.71-21.21,25.37-30.57,15.73-19.21,14.01-22.45,21.17-37.52,12.26-25.83,11.27-27.11,11.85-60.12.44-25.05-2.12-31.65-7.2-49.55-5.32-18.79-4.37-29.52-11.56-41.69-6.58-11.12-33.74-22.23-50.96-28.86-17.21-6.63-58.61-28.61-75.62-34.8-16.24-5.91-25.63-9.25-48.7-13.38-22.59-4.04-34.92-4.01-57.66-.35-22.74,3.66-50.04,14.42-65.36,24.18-15.31,9.76-29.1,22.05-38.82,36.43-18.26,27.01-11.06,41.58-14.44,55.94s-4.41,51.11-6.01,65.12-.45,25.06,7.6,46.22v-.02Z" fill="none" stroke="#3a6ea5" stroke-width="3.2"/>
 </svg>
-<line x1="300" y1="228.0" x2="344.5" y2="228.0" stroke="#3a6ea5" stroke-width="1.4"/>
-<line x1="842" y1="203.71235294117648" x2="699.9835294117647" y2="203.71235294117648" stroke="#4f6b4c" stroke-width="1.4"/>
-<circle cx="699.9835294117647" cy="203.71235294117648" r="3.2" fill="#4f6b4c" stroke="#fff" stroke-width="1"/>
-<g transform="translate(0,40)"><rect x="20" y="0" width="280" height="302" rx="6" fill="#e4ecf5"/>
-<text x="34" y="27" font-weight="bold" font-size="15" fill="#3a6ea5">islet of Langerhans</text>
-<text x="34" y="44" font-size="11.5" fill="#666666">UBERON:0000006</text>
-<rect x="34" y="68" width="8" height="8" rx="1.5" fill="#6aa89a"/>
-<text x="49" y="83" font-size="13" fill="#191919">Abnormality of the pancreatic</text>
-<text x="49" y="100" font-size="13" fill="#191919">islet cells</text>
-<text x="49" y="114" font-size="11" fill="#666666">HP:0006476</text>
-<rect x="34" y="126" width="8" height="8" rx="1.5" fill="#6aa89a"/>
-<text x="49" y="141" font-size="13" fill="#191919">Pancreatic islet-cell</text>
-<text x="49" y="158" font-size="13" fill="#191919">hyperplasia</text>
-<text x="49" y="172" font-size="11" fill="#666666">HP:0004510</text>
-<rect x="34" y="184" width="8" height="8" rx="1.5" fill="#e39a62"/>
-<text x="49" y="199" font-size="13" fill="#191919">Diffuse pancreatic islet</text>
-<text x="49" y="216" font-size="13" fill="#191919">hyperplasia</text>
-<text x="49" y="230" font-size="11" fill="#666666">HP:0031224</text>
-<rect x="34" y="242" width="8" height="8" rx="1.5" fill="#e39a62"/>
-<text x="49" y="257" font-size="13" fill="#191919">Focal pancreatic islet</text>
-<text x="49" y="274" font-size="13" fill="#191919">hyperplasia</text>
-<text x="49" y="288" font-size="11" fill="#666666">HP:0031223</text></g>
-<g transform="translate(0,95)"><rect x="842" y="0" width="280" height="152" rx="6" fill="#e6eee3"/>
-<text x="856" y="27" font-weight="bold" font-size="15" fill="#4f6b4c">type B pancreatic cell</text>
-<text x="856" y="44" font-size="11.5" fill="#666666">CL:0000169</text>
-<rect x="856" y="68" width="8" height="8" rx="1.5" fill="#6aa89a"/>
-<text x="871" y="83" font-size="13" fill="#191919">Beta-cell dysfunction</text>
-<text x="871" y="97" font-size="11" fill="#666666">HP:0006279</text>
-<rect x="856" y="109" width="8" height="8" rx="1.5" fill="#6aa89a"/>
-<text x="871" y="124" font-size="13" fill="#191919">Reduced pancreatic beta cells</text>
-<text x="871" y="138" font-size="11" fill="#666666">HP:0006274</text></g>
-<g font-size="11.5" fill="#666666"><rect x="20" y="454" width="8" height="8" rx="1.5" fill="#6aa89a"/><text x="34" y="462">direct link</text><rect x="130" y="454" width="8" height="8" rx="1.5" fill="#e39a62"/><text x="144" y="462">propagated link</text></g>
+<line x1="350" y1="228.0" x2="394.5" y2="228.0" stroke="#3a6ea5" stroke-width="1.4"/>
+<line x1="827" y1="203.71235294117648" x2="749.9835294117647" y2="203.71235294117648" stroke="#4f6b4c" stroke-width="1.4"/>
+<circle cx="749.9835294117647" cy="203.71235294117648" r="3.2" fill="#4f6b4c" stroke="#fff" stroke-width="1"/>
+<g transform="translate(0,10)"><rect x="20" y="0" width="330" height="423.1303563989645" rx="6" fill="#e4ecf5"/>
+<text x="37.146428199482244" y="39.646428199482244" font-weight="bold" font-size="22.5" fill="#3a6ea5">islet of Langerhans</text>
+<text x="37.146428199482244" y="59.48392819948224" font-size="17.2" fill="#666666">UBERON:0000006</text>
+<rect x="37.146428199482244" y="93.8" width="12.0" height="12.0" rx="2.2" fill="#6aa89a"/>
+<text x="59.646428199482244" y="112.3" font-size="19.5" fill="#191919">Abnormality of the</text>
+<text x="59.646428199482244" y="136.7" font-size="19.5" fill="#191919">pancreatic islet cells</text>
+<text x="59.646428199482244" y="156.5" font-size="16.5" fill="#666666">HP:0006476</text>
+<rect x="37.146428199482244" y="176.9" width="12.0" height="12.0" rx="2.2" fill="#6aa89a"/>
+<text x="59.646428199482244" y="195.5" font-size="19.5" fill="#191919">Pancreatic islet-cell</text>
+<text x="59.646428199482244" y="219.8" font-size="19.5" fill="#191919">hyperplasia</text>
+<text x="59.646428199482244" y="239.6" font-size="16.5" fill="#666666">HP:0004510</text>
+<rect x="37.146428199482244" y="260.1" width="12.0" height="12.0" rx="2.2" fill="#e39a62"/>
+<text x="59.646428199482244" y="278.6" font-size="19.5" fill="#191919">Diffuse pancreatic islet</text>
+<text x="59.646428199482244" y="303.0" font-size="19.5" fill="#191919">hyperplasia</text>
+<text x="59.646428199482244" y="322.8" font-size="16.5" fill="#666666">HP:0031224</text>
+<rect x="37.146428199482244" y="343.3" width="12.0" height="12.0" rx="2.2" fill="#e39a62"/>
+<text x="59.646428199482244" y="361.8" font-size="19.5" fill="#191919">Focal pancreatic islet</text>
+<text x="59.646428199482244" y="386.2" font-size="19.5" fill="#191919">hyperplasia</text>
+<text x="59.646428199482244" y="406.0" font-size="16.5" fill="#666666">HP:0031223</text></g>
+<g transform="translate(0,87.50967474169423)"><rect x="827" y="0" width="330" height="232.4053563989645" rx="6" fill="#e6eee3"/>
+<text x="844.1464281994822" y="39.646428199482244" font-weight="bold" font-size="22.5" fill="#4f6b4c">type B pancreatic cell</text>
+<text x="844.1464281994822" y="59.48392819948224" font-size="17.2" fill="#666666">CL:0000169</text>
+<rect x="844.1464281994822" y="93.8" width="12.0" height="12.0" rx="2.2" fill="#6aa89a"/>
+<text x="866.6464281994822" y="112.3" font-size="19.5" fill="#191919">Beta-cell dysfunction</text>
+<text x="866.6464281994822" y="132.1" font-size="16.5" fill="#666666">HP:0006279</text>
+<rect x="844.1464281994822" y="152.6" width="12.0" height="12.0" rx="2.2" fill="#6aa89a"/>
+<text x="866.6464281994822" y="171.1" font-size="19.5" fill="#191919">Reduced pancreatic beta</text>
+<text x="866.6464281994822" y="195.5" font-size="19.5" fill="#191919">cells</text>
+<text x="866.6464281994822" y="215.3" font-size="16.5" fill="#666666">HP:0006274</text></g>
+<g font-size="17.2" fill="#666666"><rect x="20" y="448.0" width="12.0" height="12.0" rx="1.5" fill="#6aa89a"/><text x="38.0" y="460.0">direct link</text><rect x="162.5" y="448.0" width="12.0" height="12.0" rx="1.5" fill="#e39a62"/><text x="180.5" y="460.0">propagated link</text></g>
 </svg>
