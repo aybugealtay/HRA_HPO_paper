@@ -10,3 +10,6 @@ __pycache__/
 
 # Old copy of the figure (the current one is in figures/)
 /method_figure.png
+
+# local folders
+/presentations
