@@ -4,22 +4,26 @@ Figure: the HRA-HPO knowledge graph, shown with one example per node type.
 Left: HPO phenotypes (the ontology). Right: the Human Reference Atlas (HRA):
 anatomical structures (Uberon), cell types (CL), biomarkers, 2D FTU
 illustrations and 3D reference organs. Between them: the SSSOM mappings of
-this work. Bottom left, dashed: HPO's disease and gene annotations, which are
-not part of the HRA-HPO KG, with a possible link from an annotated gene to an
-HRA biomarker.
+this work. Bottom left: HPO's disease and gene annotations, which are part of
+the HRA-HPO KG, and the link from an annotated gene to the same gene as an HRA
+biomarker.
 
 The example is one real chain, checked against these releases:
   HPO 2026-09-01: HP:0006274 Reduced pancreatic beta cells is_a
-      HP:0006476 Abnormality of the pancreatic islet cells
+      HP:0006476 Abnormality of the pancreatic islet cells is_a
+      HP:0012093 Abnormality of endocrine pancreas physiology (shown as one is_a)
   SSSOM (this work): HP:0006274 -> CL:0000169 (characteristic of, direct)
-                     HP:0006476 -> UBERON:0000006 (part of, direct)
+                     HP:0012093 -> UBERON:0000016 (characteristic of, direct)
   HPO annotations: phenotype.hpoa  ORPHA:99885 has HP:0006274; shown as
                    MONDO:0100164 permanent neonatal diabetes mellitus, an exact
                    match of Orphanet:99885 in mondo.sssom.tsv
                    genes_to_phenotype.txt  INS (NCBIGene:3630) - HP:0006274
-  HRA ASCT+B pancreas v1.4: Beta cell CL:0000169 located in UBERON:0000006,
-      characterizing marker HGNC:6081 (Insulin, gene)
-  HRA 2D FTU pancreas-islets-langerhans; 3D reference organ pancreas
+  CL/Uberon: type B pancreatic cell part of islet of Langerhans, part of
+      endocrine pancreas UBERON:0000016, part of pancreas
+  HRA ASCT+B pancreas: characterizing marker HGNC:6081 (Insulin, gene)
+  HRA 2D FTU pancreas-endocrine-pancreas v1.1 (release 2026-12-15): annotated
+      with UBERON:0000016 and CL:0000169; the islet of Langerhans
+      (UBERON:0000006) is no longer in any 2D FTU. 3D reference organ pancreas
 
 Usage:
     cd scripts
@@ -41,7 +45,7 @@ HPO, HPO_FILL = "#5a5482", "#f3f1f8"
 HRA_FILL = "#eef3f0"
 UBERON, CL = "#3a6ea5", "#b5517f"
 BIOMARKER, IMAGE = "#7a6a2a", "#4d4d4d"
-ANNOT = "#7a7a7a"
+ANNOT, ANNOT_FILL = "#5f5f5f", "#f3f3f3"
 MAPPING = "#6aa89a"            # direct links, as in Figure 1
 plt.rcParams.update({"font.family": "DejaVu Sans", "svg.fonttype": "none", "pdf.fonttype": 42})
 
@@ -112,44 +116,39 @@ def build(out):
 
     # regions
     region(ax, 1, 29, 34, 34, "Human Phenotype Ontology", HPO_FILL, color=HPO)
-    region(ax, 1, 1, 34, 26, "HPO annotations", dashed=True, color=ANNOT,
-           subtitle="not part of the HRA–HPO KG", bottom=True)
+    region(ax, 1, 1, 34, 26, "HPO annotations", ANNOT_FILL, color=ANNOT, bottom=True)
     region(ax, 53, 1, 46, 62, "Human Reference Atlas", HRA_FILL, color=TEXT)
 
     # HPO
-    p1 = node(ax, 4, 47, "Phenotype", "Abnormality of the\npancreatic islet cells", "HP:0006476", HPO, w=28, h=10)
+    p1 = node(ax, 4, 47, "Phenotype", "Abnormality of endocrine\npancreas physiology", "HP:0012093", HPO, w=28, h=10)
     p2 = node(ax, 4, 32, "Phenotype", "Reduced pancreatic\nbeta cells", "HP:0006274", HPO, w=28, h=10)
     edge(ax, side(p2, "t"), side(p1, "b"), "is a", color=HPO, loff=(3.2, 0))
 
     # HPO annotations
     dis = node(ax, 2.6, 9, "Disease", "permanent neonatal\ndiabetes mellitus", "MONDO:0100164",
-               ANNOT, w=19.4, h=12, grey=True)
-    gene = node(ax, 23.4, 9, "Gene", "INS", "NCBIGene:3630", ANNOT, w=10.2, h=10, grey=True)
-    edge(ax, side(dis, "t"), (side(dis, "t")[0], p2["y"]), "has phenotype", color=ANNOT, dashed=True,
-         lpos=0.27, loff=(-5.0, 0))
-    edge(ax, side(gene, "t"), (side(gene, "t")[0], p2["y"]), "associated with", color=ANNOT, dashed=True,
-         lpos=0.385, loff=(-5.6, 0))
+               ANNOT, w=19.4, h=12)
+    gene = node(ax, 23.4, 9, "Gene", "INS", "NCBIGene:3630", ANNOT, w=10.2, h=10)
+    edge(ax, side(dis, "t"), (side(dis, "t")[0], p2["y"]), "has phenotype", color=ANNOT, lpos=0.27, loff=(-5.0, 0))
+    edge(ax, side(gene, "t"), (side(gene, "t")[0], p2["y"]), "associated with", color=ANNOT, lpos=0.385, loff=(-5.6, 0))
 
     # HRA
     c1x, c2x = 55.5, 79.5
     organ = node(ax, c2x, 47, "3D reference organ", "pancreas", "UBERON:0001264", IMAGE)
-    islet = node(ax, c1x, 47, "Anatomical structure", "islet of Langerhans", "UBERON:0000006", UBERON)
+    islet = node(ax, c1x, 47, "Anatomical structure", "endocrine pancreas", "UBERON:0000016", UBERON)
     beta = node(ax, c1x, 32, "Cell type", "type B pancreatic\ncell", "CL:0000169", CL)
-    ftu = node(ax, c2x, 32, "2D FTU illustration", "pancreatic islet", "pancreas-islets-langerhans", IMAGE)
+    ftu = node(ax, c2x, 32, "2D FTU illustration", "endocrine pancreas", "HRA 2D FTU, v1.1", IMAGE)
     marker = node(ax, c1x, 9, "Biomarker", "Insulin (INS)", "HGNC:6081 · gene", BIOMARKER)
     sample = node(ax, c2x, 9, "Tissue block · dataset", "experimental data", "registered in a 3D organ", IMAGE)
     edge(ax, side(islet, "r"), side(organ, "l"), "part of", loff=(0, 1.6))
-    edge(ax, side(beta, "t"), side(islet, "b"), "located in", loff=(4.6, 0))
+    edge(ax, side(beta, "t"), side(islet, "b"), "part of", loff=(3.6, 0))
     edge(ax, side(beta, "b"), side(marker, "t"), "has marker", loff=(4.6, 0))
     edge(ax, side(ftu, "l"), side(beta, "r"), "depicts", loff=(0, 1.6))
-    edge(ax, (ftu["x"], ftu["y"] + ftu["h"]), (islet["x"] + islet["w"], islet["y"]),   # corner to corner
-         "depicts", lpos=0.5, loff=(0, 0), along=True)
     edge(ax, (sample["x"], sample["y"] + sample["h"]), (beta["x"] + beta["w"], beta["y"]),
          "cell types", lpos=0.5, loff=(0, 0), along=True)
 
 
     # this work: the mappings
-    edge(ax, side(p1, "r"), side(islet, "l"), "part of", color=MAPPING, lw=2.0, loff=(0, 1.5),
+    edge(ax, side(p1, "r"), side(islet, "l"), "characteristic of", color=MAPPING, lw=2.0, loff=(0, 1.5),
          lcolor=TEXT)
     edge(ax, side(p2, "r"), side(beta, "l"), "characteristic of", color=MAPPING, lw=2.0,
          loff=(0, 1.5), lcolor=TEXT)
@@ -157,14 +156,12 @@ def build(out):
     ax.text(44, 58.6, "SSSOM mappings", ha="center", va="top", fontsize=6.3, color=MUTED)
 
     # potential link: annotated gene = HRA biomarker
-    edge(ax, side(gene, "r"), side(marker, "l"), "same gene: possible link", color=ANNOT,
-         dashed=True, style="<|-|>", lpos=0.5, loff=(0, 1.5), italic=True)
+    edge(ax, side(gene, "r"), side(marker, "l"), "same gene", color=TEXT, style="<|-|>", lpos=0.5, loff=(0, 1.5))
 
     # legend
     ly = -3.2
     items = [(2, "-", MAPPING, 2.0, "mapping, this work"),
-             (30, "-", TEXT, 0.9, "relation within HPO or HRA"),
-             (63, "--", ANNOT, 0.9, "not in the KG: annotation, possible link")]
+             (30, "-", TEXT, 0.9, "other relation in the KG")]
     for x, ls, col, lw, text in items:
         ax.plot([x, x + 4.5], [ly, ly], ls=ls, color=col, lw=lw)
         ax.text(x + 5.6, ly, text, va="center", fontsize=6.2, color=TEXT)
@@ -185,8 +182,7 @@ def build_abstract(out):
     ax.axis("off")
 
     region(ax, 1, 29, 34, 34, "Human Phenotype Ontology", HPO_FILL, color=HPO)
-    region(ax, 1, 1, 34, 26, "HPO annotations", dashed=True, color=ANNOT,
-           subtitle="not part of the HRA–HPO KG", bottom=True)
+    region(ax, 1, 1, 34, 26, "HPO annotations", ANNOT_FILL, color=ANNOT, bottom=True)
     region(ax, 53, 1, 46, 62, "Human Reference Atlas", HRA_FILL, color=TEXT)
 
     # one phenotype node spanning both mapping rows, with its is-a hierarchy as a loop
@@ -196,12 +192,10 @@ def build_abstract(out):
     ax.text(3.0, 44.5, "is a", ha="center", va="center", fontsize=5.8, color=HPO,
             bbox=dict(fc=HPO_FILL, ec="none", pad=0.6))
 
-    dis = node(ax, 2.6, 9, "MONDO · OMIM · Orphanet", "Disease", "", ANNOT, w=19.4, h=10, grey=True)
-    gene = node(ax, 23.4, 9, "NCBI Gene", "Gene", "", ANNOT, w=10.2, h=10, grey=True)
-    edge(ax, side(dis, "t"), (side(dis, "t")[0], pheno["y"]), "has phenotype", color=ANNOT,
-         dashed=True, lpos=0.385, loff=(-5.0, 0))
-    edge(ax, side(gene, "t"), (side(gene, "t")[0], pheno["y"]), "associated with", color=ANNOT,
-         dashed=True, lpos=0.385, loff=(-5.6, 0))
+    dis = node(ax, 2.6, 9, "MONDO · OMIM · Orphanet", "Disease", "", ANNOT, w=19.4, h=10)
+    gene = node(ax, 23.4, 9, "NCBI Gene", "Gene", "", ANNOT, w=10.2, h=10)
+    edge(ax, side(dis, "t"), (side(dis, "t")[0], pheno["y"]), "has phenotype", color=ANNOT, lpos=0.385, loff=(-5.0, 0))
+    edge(ax, side(gene, "t"), (side(gene, "t")[0], pheno["y"]), "associated with", color=ANNOT, lpos=0.385, loff=(-5.6, 0))
 
     c1x, c2x = 55.5, 79.5
     islet = node(ax, c1x, 47, "Uberon", "Anatomical\nstructure", "", UBERON)
@@ -226,13 +220,11 @@ def build_abstract(out):
          lw=2.0, loff=(0, 1.5), lcolor=TEXT)
     ax.text(44, 61.5, "this work", ha="center", va="top", fontsize=7, color=TEXT, fontweight="bold")
     ax.text(44, 58.6, "SSSOM mappings", ha="center", va="top", fontsize=6.3, color=MUTED)
-    edge(ax, side(gene, "r"), side(marker, "l"), "same gene: possible link", color=ANNOT,
-         dashed=True, style="<|-|>", loff=(0, 1.5), italic=True)
+    edge(ax, side(gene, "r"), side(marker, "l"), "same gene", color=TEXT, style="<|-|>", loff=(0, 1.5))
 
     ly = -3.2
     for x, ls, col, lw, text in [(2, "-", MAPPING, 2.0, "mapping, this work"),
-                                 (30, "-", TEXT, 0.9, "relation within HPO or HRA"),
-                                 (63, "--", ANNOT, 0.9, "not in the KG: annotation, possible link")]:
+                                 (30, "-", TEXT, 0.9, "other relation in the KG")]:
         ax.plot([x, x + 4.5], [ly, ly], ls=ls, color=col, lw=lw)
         ax.text(x + 5.6, ly, text, va="center", fontsize=6.2, color=TEXT)
 

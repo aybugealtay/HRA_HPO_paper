@@ -4,3 +4,4 @@ matplotlib>=3.8
 pandas>=2.0
 playwright>=1.40   # PNG/PDF export of the FTU figure; then run: playwright install chromium
 ipykernel>=6.0     # run the notebook in VS Code / Jupyter
+openpyxl>=3.1   # review sheets (precision_review notebook)
